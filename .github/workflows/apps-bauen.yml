@@ -1,3 +1,20 @@
+
+  release:
+    needs: [ios, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Als Download veroeffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete neueste --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" || true
+          gh release create neueste dist/Tagesplan.ipa dist/Tagesplan.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Tagesplan (neueste Version)" --notes "Automatisch gebaut."
 # Baut die iPhone-App (unsignierte IPA, wird von Sideloadly signiert)
 # und die Android-App (APK zum direkten Installieren) in der Cloud.
 # Beide Apps laden den Tagesplan von deinem Server (siehe capacitor.config.json).
@@ -67,3 +84,4 @@ jobs:
         with:
           name: Tagesplan-APK
           path: Tagesplan.apk
+  release: {needs: [ios, android], runs-on: ubuntu-latest, permissions: {contents: write}, steps: [{uses: actions/download-artifact@v4, with: {path: dist, merge-multiple: true}}, {name: Veroeffentlichen, env: {GH_TOKEN: "${{ github.token }}"}, run: "gh release delete neueste --yes --cleanup-tag --repo $GITHUB_REPOSITORY || true; gh release create neueste dist/Tagesplan.ipa dist/Tagesplan.apk --repo $GITHUB_REPOSITORY --target $GITHUB_SHA --title 'Tagesplan neueste Version' --notes 'Automatisch gebaut.'"}]}
