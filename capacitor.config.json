@@ -1,0 +1,11 @@
+{
+  "appId": "at.meintagesplan.app",
+  "appName": "Tagesplan",
+  "webDir": "www",
+  "server": {
+    "url": "https://194-15-36-70.sslip.io"
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}
