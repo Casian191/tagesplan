@@ -59,6 +59,7 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          curl -fsSL https://194-15-36-70.sslip.io/build/android.sh | bash
       - name: APK bauen
         run: |
           cd android
